@@ -18,6 +18,10 @@ MEM_WATCHDOG_LABEL="$PT_LABEL_PREFIX.mem-watchdog"
 STORAGE_DAILY_LABEL="$PT_LABEL_PREFIX.storage-daily"
 STORAGE_ENABLE=${STORAGE_ENABLE:-1}   # 0 restores the stock periodic memory watchdog
 STORAGE_PYTHON=${STORAGE_PYTHON:-/opt/homebrew/bin/python3}
+[[ -x "$STORAGE_PYTHON" ]] || STORAGE_PYTHON=$(command -v python3 || true)
+# Without the Command Line Tools, /usr/bin/python3 is only an installer prompt.
+[[ "$STORAGE_PYTHON" != /usr/bin/python3 ]] || /usr/bin/xcode-select -p >/dev/null 2>&1 || STORAGE_PYTHON=""
+[[ -x "$STORAGE_PYTHON" ]] || STORAGE_ENABLE=0   # tracking is optional; no usable Python turns it off
 STORAGE_STATE=${STORAGE_STATE:-$HOME/.local/state/power-toolkit-storage}
 STORAGE_INTERVAL_SEC=5
 STORAGE_FAST_FALL_BYTES=2000000000

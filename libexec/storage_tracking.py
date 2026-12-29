@@ -805,6 +805,8 @@ def main():
     p.add_argument("--once", action="store_true")
     p.add_argument("--skip-memory-watchdog", action="store_true")
     args = p.parse_args()
+    if args.mode == "process-probe" and args.output is None:
+        p.error("process-probe requires --output")
     output = args.output
     try:
         if args.mode == "monitor":

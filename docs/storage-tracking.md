@@ -10,6 +10,8 @@ There is one memory scheduler, not an additional standalone guardian.
 
 `config.sh` is the source of paths, thresholds, schedules and Python selection.
 Set `STORAGE_PYTHON` to a Python 3.9+ executable (Apollo default Homebrew path).
+If that file is missing, `python3` from `PATH` is used; with no usable Python,
+storage tracking is off and the stock memory watchdog runs.
 No pip packages. Launchd calls `bin/storage-tracking`, which resolves config and
 executes `libexec/storage_tracking.py` with bytecode generation disabled.
 
